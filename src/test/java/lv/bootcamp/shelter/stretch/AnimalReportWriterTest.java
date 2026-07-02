@@ -39,6 +39,16 @@ class AnimalReportWriterTest {
         // TODO: Read the file content: String content = Files.readString(output, StandardCharsets.UTF_8);
         // TODO: Assert content contains "Total animals: 3"
         // TODO: Clean up: Files.deleteIfExists(output)
+        List<Animal> animals = List.of(
+                new Animal("Buddy", "Dog", 3, true, LocalDate.of(2026,1,15)),
+                new Animal("Luna", "Cat", 2, true, LocalDate.of(2026,1,10)),
+                new Animal("Max", "Dog", 5, false, LocalDate.of(2026,1,20))
+        );
+        Path output = Files.createTempFile("report-test", ".txt");
+        writer.writeReport(animals, output);
+        String content = Files.readString(output, StandardCharsets.UTF_8);
+        assertThat(content).contains("Total animals: 3");
+        Files.deleteIfExists(output);
     }
 
     @Test
@@ -48,6 +58,19 @@ class AnimalReportWriterTest {
         // TODO: Write report to temp file
         // TODO: Read content and verify "Cat:" appears before "Dog:" (alphabetical)
         // TODO: Verify vaccinated counts are correct
+        List<Animal> animals = List.of(
+                new Animal("Buddy", "Dog", 3, true, LocalDate.of(2026,1,15)),
+                new Animal("Max", "Dog", 5, false, LocalDate.of(2026,1,20)),
+                new Animal("Luna", "Cat", 2, true, LocalDate.of(2026,1,10))
+        );
+
+        Path output = Files.createTempFile("report-test", ".txt");
+        writer.writeReport(animals, output);
+        String content = Files.readString(output, StandardCharsets.UTF_8);
+        assertThat(content).contains("Cat: 1 total, 1 vaccinated");
+        assertThat(content).contains("Dog: 2 total, 1 vaccinated");
+        assertThat(content.indexOf("Cat:")).isLessThan(content.indexOf("Dog:"));
+        Files.deleteIfExists(output);
     }
 
     @Test
@@ -56,5 +79,16 @@ class AnimalReportWriterTest {
         // TODO: Create animals where Max (age 5) is the oldest Dog
         // TODO: Write report to temp file
         // TODO: Read content and verify it contains "Dog: Max (age 5)"
+        List<Animal> animals = List.of(
+                new Animal("Buddy", "Dog", 3, true, LocalDate.of(2026,1,15)),
+                new Animal("Max", "Dog", 5, false, LocalDate.of(2026,1,20)),
+                new Animal("Luna", "Cat", 2, true, LocalDate.of(2026,1,10))
+        );
+
+        Path output = Files.createTempFile("report-test", ".txt");
+        writer.writeReport(animals, output);
+        String content = Files.readString(output, StandardCharsets.UTF_8);
+        assertThat(content).contains("Dog: Max (age 5)");
+        Files.deleteIfExists(output);
     }
 }
